@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анализы перед GLP-1 — полная версия</title>
+<meta name="claude:search" content="Полная версия гайда об анализах перед препаратами GLP-1: конструктор своего списка анализов с ценами, что для чего, к какому врачу идти, отправка списка в мессенджер.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EE}
+a{color:#0E5A63}a:hover{color:#08393F}
+.btn-primary:hover{background:#08393F !important}
+.chip:hover{border-color:#0E5A63 !important}
+.card-btn:hover{border-color:#0E5A63 !important}
+input[type=range]{width:100%;accent-color:#0E5A63;height:32px}
+</style>
+<style>*{box-sizing:border-box}body{overflow-x:clip}img,svg{max-width:100%}@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/x-template" id="tpl">
+
+<div style="min-height: 100vh; background: #F6F4EE; color: #18212B; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid #DDD7C9; background: #F6F4EE">
+<div style="max-width: 1160px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #18212B">
+<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="#0E5A63"></rect><path d="M8 19 L12 12 L16 17 L22 9" fill="none" stroke="#F6F4EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 21px">MedFact Guidance</span>
+</a>
+<nav aria-label="Уровни гайда" style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 15px; font-weight: 500">
+<a href="#level1" style="text-decoration: none; color: #3B4652">Сахар за 3 месяца</a>
+<a href="#level2" style="text-decoration: none; color: #3B4652">Ваша панель</a>
+<a href="#level3" style="text-decoration: none; color: #3B4652">Что показывает анализ</a>
+<a href="#level4" style="text-decoration: none; color: #3B4652">Правда или миф</a>
+<a href="index.html" style="text-decoration: none; color: #0E5A63; font-weight: 600">← На главную</a>
+</nav>
+</div>
+</header>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 64px 32px 40px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #C46A2B">Гайд № 2 · интерактивный</p>
+<h1 style="margin: 0 0 24px; font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 48px; line-height: 1.12; max-width: 900px">Анализы на GLP‑1: что они показывают и кому действительно нужны</h1>
+<p style="margin: 0 0 16px; font-size: 19px; color: #3B4652; max-width: 760px">GLP‑1 — первые лекарства, которые в среднем снижают вес на 15–20%, а не на пару килограммов. Единого обязательного списка анализов перед ними нет: британский NICE советует выбирать обследования по истории болезни и осмотру. Но у части людей есть ограничения, и их лучше увидеть заранее.</p>
+<p style="margin: 0 0 8px; font-size: 19px; color: #3B4652; max-width: 760px">Сразу ниже — ваш список анализов: отметьте, что про вас, и отправьте его себе в WhatsApp или Telegram. Что показывает каждый анализ и что можно не сдавать — дальше по странице.</p>
+</section>
+
+<section id="level2" style="background: #FFFFFF; border-top: 1px solid #DDD7C9; border-bottom: 1px solid #DDD7C9">
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 32px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #0E5A63">Шаг 1 · ваш список</p>
+<h2 style="margin: 0 0 16px; font-family: 'PT Serif', Georgia, serif; font-size: 36px; line-height: 1.2">Соберите свою панель</h2>
+<p style="margin: 0 0 28px; color: #3B4652; max-width: 760px">Отметьте, что про вас верно. Список справа соберётся сам: у каждого анализа будет написано, зачем он вам. Это ориентир для разговора, а не назначение.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ toggles }}" as="t" hint-placeholder-count="8">
+<button type="button" class="chip" aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}" style="font: inherit; font-size: 15px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 12px 16px; min-height: 52px; border-radius: 12px; border: 1px solid {{ t.border }}; background: {{ t.bg }}; color: {{ t.fg }}">
+<span style="flex: 0 0 auto; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 6px; background: {{ t.markBg }}; color: {{ t.markFg }}">{{ t.mark }}</span>
+<span>{{ t.label }}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="flex: 1 1 480px; min-width: 0; background: #F6F4EE; border: 1px solid #DDD7C9; border-radius: 16px; padding: 24px; box-sizing: border-box">
+<p style="margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #6B6455">Ваша панель</p>
+<p style="margin: 0 0 18px; font-family: 'PT Serif', Georgia, serif; font-size: 26px; font-weight: 700">{{ panelCount }}</p>
+<p style="margin: -10px 0 18px; font-size: 14px; color: #3B4652">{{ costLine }}</p>
+<p style="margin: -8px 0 18px; font-size: 14px; font-weight: 600; color: #1F5A40">Вы не сдаёте мужской гормональный профиль: только он — ≈ 25 800 ₸ в ИНВИТРО, которые остаются у вас.</p>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ panel }}" as="p" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px">
+<strong style="font-size: 16px">{{ p.name }}</strong>
+<span style="font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: {{ p.tagBg }}; color: {{ p.tagFg }}">{{ p.tag }}</span>
+<span style="font-size: 13px; color: #6B6455">{{ p.priceStr }}</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #3B4652">{{ p.why }}</p>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ warnInsulin }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; background: #F7E1DC; border-radius: 12px; padding: 14px 16px; font-size: 14px; color: #5A1F14"><strong>Сначала к врачу.</strong> С инсулином или сульфонилмочевиной риск низкого сахара выше. Дозы этих лекарств, возможно, придётся снизить — решает врач.</div>
+</sc-if>
+<sc-if value="{{ warnAthlete }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; background: #F8EBD9; border-radius: 12px; padding: 14px 16px; font-size: 14px; color: #5A3410"><strong>Если много тренируетесь.</strong> АСТ и креатинин у спортсменов бывают выше без болезни: мышечная масса, креатин, тренировка накануне. Сдавайте после 2–3 дней без тяжёлой нагрузки.</div>
+</sc-if>
+<p style="margin: 18px 0 6px; font-size: 14px; font-weight: 600">Список для лаборатории — выделите и скопируйте:</p>
+<pre style="margin: 0; white-space: pre-wrap; font-family: Inter, sans-serif; font-size: 14px; background: #FFFFFF; border: 1px dashed #BDB5A3; border-radius: 10px; padding: 14px">{{ panelText }}</pre>
+<p style="margin: 20px 0 10px; font-size: 14px; font-weight: 600">Отправить список себе</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{ shareNative }}" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 1px solid #0E5A63; background: #0E5A63; color: #FFFFFF">✈ Отправить</button>
+<a href="{{ waHref }}" target="_blank" rel="noopener" style="text-decoration: none; font-size: 15px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 10px; border: 1px solid #BDB5A3; background: #FFFFFF; color: #18212B">WhatsApp</a>
+<a href="{{ tgHref }}" target="_blank" rel="noopener" style="text-decoration: none; font-size: 15px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 10px; border: 1px solid #BDB5A3; background: #FFFFFF; color: #18212B">Telegram</a>
+<a href="{{ fileHref }}" download="spisok-analizov.txt" style="text-decoration: none; font-size: 15px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 10px; border: 1px solid #BDB5A3; background: #FFFFFF; color: #18212B">Скачать файлом</a>
+<button type="button" onClick="{{ copyList }}" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; padding: 10px 16px; border-radius: 10px; border: 1px solid #BDB5A3; background: #FFFFFF; color: #18212B">{{ copyLabel }}</button>
+</div>
+<p style="margin: 10px 0 0; font-size: 13px; color: #6B6455">В сообщение попадут список для лаборатории, зачем нужен каждый анализ и как подготовиться.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="just-lose" style="max-width: 1160px; margin: 0 auto; padding: 8px 32px 40px">
+<div style="background: #FFFFFF; border: 2px solid #C46A2B; border-radius: 20px; padding: 32px; box-sizing: border-box">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #C46A2B">Без морали, только факты</p>
+<h2 style="margin: 0 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 34px; line-height: 1.2">Если вы просто хотите похудеть</h2>
+<p style="margin: 0 0 20px; font-size: 17px; color: #3B4652; max-width: 820px">Мы не ханжи. Знаем, что GLP‑1 берут и без лишнего веса: сбросить пару килограммов, подсушиться к сезону, удержать форму. Отговаривать не будем. Но несколько вещей стоит знать до первого укола.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #F6F4EE; border-radius: 14px; padding: 18px"><p style="margin: 0 0 6px; font-weight: 700">Это рецептурные лекарства</p><p style="margin: 0; font-size: 15px; color: #26323D">Их зарегистрировали для лечения ожирения и диабета 2-го типа. В крупные исследования брали людей с лишним весом, у стройных людей их почти не изучали.</p></div>
+<div style="background: #F6F4EE; border-radius: 14px; padding: 18px"><p style="margin: 0 0 6px; font-weight: 700">Желудок отреагирует почти точно</p><p style="margin: 0; font-size: 15px; color: #26323D">Тошнота, рвота, понос или запор — частые побочные эффекты всего класса, иногда даже на маленьких дозах.</p></div>
+<div style="background: #F6F4EE; border-radius: 14px; padding: 18px"><p style="margin: 0 0 6px; font-weight: 700">Уходит не только жир</p><p style="margin: 0; font-size: 15px; color: #26323D">Часть сброшенного веса — мышцы. Для того, кто годами работает над телом, это прямая потеря. Белок и силовые тренировки здесь обязательны.</p></div>
+<div style="background: #E3EFEF; border-radius: 14px; padding: 18px"><p style="margin: 0 0 6px; font-weight: 700">Не идёте к врачу — сдайте точку отсчёта</p><p style="margin: 0; font-size: 15px; color: #26323D">АЛТ, АСТ, креатинин, гликированный гемоглобин. Это недорого и через пару месяцев покажет, как препарат лёг на ваш организм, — вместо догадок.</p></div>
+<div style="background: #F8EBD9; border-radius: 14px; padding: 18px"><p style="margin: 0 0 6px; font-weight: 700">Уже на тестостероне или анаболиках?</p><p style="margin: 0; font-size: 15px; color: #26323D">Это касается и женщин. Вы добавляете ещё один препарат к уже нагруженной системе. Анаболики сгущают кровь, снижают «хороший» холестерин, таблетированные формы могут нагружать печень. Добавьте общий анализ крови и липиды.</p></div>
+<div style="background: #F6F4EE; border-radius: 14px; padding: 18px"><p style="margin: 0 0 6px; font-weight: 700">Мышцы меняют цифры</p><p style="margin: 0; font-size: 15px; color: #26323D">У спортсменов АСТ и креатинин бывают выше без всякой болезни: большая мышечная масса, креатин, тяжёлая тренировка. Сдавайте не на следующий день после зала.</p></div>
+</div>
+</div>
+</section>
+
+<section id="need-anyway" style="max-width: 1160px; margin: 0 auto; padding: 0 32px 40px">
+<div style="background: #E3EFEF; border-radius: 20px; padding: 28px 32px; box-sizing: border-box">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #0E5A63">Даже без препарата</p>
+<h2 style="margin: 0 0 12px; font-family: 'PT Serif', Georgia, serif; font-size: 28px; line-height: 1.2">Нужно ли вам проверить сахар в любом случае?</h2>
+<p style="margin: 0 0 18px; font-size: 16px; color: #26323D; max-width: 820px">Может быть, прочитав гайд, вы решите, что препарат вам не нужен. Это тоже хороший итог. Но по возрасту и весу проверка сахара бывает нужна независимо от лечения. Введите свои данные:</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 16px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600">Возраст, лет<input type="number" inputmode="numeric" min="18" max="100" value="{{ ageVal }}" onChange="{{ onAge }}" style="font: inherit; font-size: 17px; width: 110px; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid #BDB5A3; background: #FFFFFF; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600">Рост, см<input type="number" inputmode="numeric" min="120" max="230" value="{{ htVal }}" onChange="{{ onHt }}" style="font: inherit; font-size: 17px; width: 110px; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid #BDB5A3; background: #FFFFFF; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600">Вес, кг<input type="number" inputmode="decimal" min="35" max="300" value="{{ wtVal }}" onChange="{{ onWt }}" style="font: inherit; font-size: 17px; width: 110px; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid #BDB5A3; background: #FFFFFF; box-sizing: border-box"></label>
+<button type="button" aria-pressed="{{ asianPressed }}" onClick="{{ onAsian }}" style="font: inherit; font-size: 15px; cursor: pointer; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid {{ asianBorder }}; background: {{ asianBg }}; color: #18212B">{{ asianLabel }}</button>
+</div>
+<p style="margin: 0 0 6px; font-size: 17px; font-weight: 700">{{ bmiLine }}</p>
+<p style="margin: 0; font-size: 16px; color: #26323D; max-width: 820px">{{ needText }}</p>
+<p style="margin: 12px 0 0; font-size: 13px; color: #5C5648">По рекомендациям Американской диабетической ассоциации (ADA, 2026) и USPSTF (2021).</p>
+</div>
+</section>
+
+<section id="wait" style="max-width: 1160px; margin: 0 auto; padding: 8px 32px 40px">
+<div style="background: #18212B; color: #F6F4EE; border-radius: 20px; padding: 32px; box-sizing: border-box">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #E39A63">Погодите отправлять</p>
+<h2 style="margin: 0 0 14px; font-family: 'PT Serif', Georgia, serif; font-size: 32px; line-height: 1.2; color: #FFFFFF">Узнайте, что для чего — возможно, сдавать придётся меньше</h2>
+<p style="margin: 0 0 22px; font-size: 17px; color: #D9DEE3; max-width: 820px">Ниже — что показывает каждый анализ. И какие из тех, что вам предложат в клинике или лаборатории, без причины не нужны: мужской гормональный профиль, инсулин, липаза, кальцитонин. Только мужской профиль стоит около 26 000 ₸ — больше всей базовой панели. А может быть, дочитав, вы решите, что препарат вам пока не нужен. Это тоже хороший итог.</p>
+<a href="#level3" style="text-decoration: none; background: #E39A63; color: #18212B; padding: 14px 24px; border-radius: 10px; font-weight: 600; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Посмотреть разбор ↓</a>
+</div>
+</section>
+
+<section id="level3" style="max-width: 1160px; margin: 0 auto; padding: 56px 32px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #0E5A63">Шаг 2 · что для чего</p>
+<h2 style="margin: 0 0 16px; font-family: 'PT Serif', Georgia, serif; font-size: 36px; line-height: 1.2">Что показывает каждый анализ</h2>
+<p style="margin: 0 0 28px; color: #3B4652; max-width: 760px">Нажмите на карточку. Оранжевые — анализы, которые часто продают в чек‑апах, но для решения о GLP‑1 без особой причины они не нужны.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px">
+<sc-for list="{{ cards }}" as="k" hint-placeholder-count="12">
+<button type="button" class="card-btn" aria-expanded="{{ k.expanded }}" onClick="{{ k.pick }}" style="font: inherit; text-align: left; cursor: pointer; padding: 18px; min-height: 120px; border-radius: 14px; display: flex; flex-direction: column; gap: 8px; border: 2px solid {{ k.border }}; background: {{ k.bg }}; color: #18212B">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: {{ k.kindFg }}">{{ k.kindLabel }}</span>
+<span style="font-size: 17px; font-weight: 600; line-height: 1.3">{{ k.title }}</span>
+<span style="font-size: 14px; color: #3B4652">{{ k.short }}</span>
+</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 24px; background: #FFFFFF; border: 1px solid #DDD7C9; border-radius: 16px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div>
+<h3 style="margin: 0 0 8px; font-size: 18px; color: #0E5A63">Что показывает</h3>
+<p style="margin: 0; font-size: 15px">{{ openCard.what }}</p>
+</div>
+<div>
+<h3 style="margin: 0 0 8px; font-size: 18px; color: #0E5A63">Зачем на GLP‑1</h3>
+<p style="margin: 0; font-size: 15px">{{ openCard.why }}</p>
+</div>
+<div>
+<h3 style="margin: 0 0 8px; font-size: 18px; color: #0E5A63">Как сдавать</h3>
+<p style="margin: 0; font-size: 15px">{{ openCard.prep }}</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ noOpen }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 24px 0 0; font-size: 15px; color: #6B6455">Откройте любую карточку — здесь появится разбор.</p>
+</sc-if>
+</section>
+
+<section id="doctors" style="max-width: 1160px; margin: 0 auto; padding: 8px 32px 56px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #0E5A63">Шаг 3 · куда идти</p>
+<h2 style="margin: 0 0 16px; font-family: 'PT Serif', Georgia, serif; font-size: 36px; line-height: 1.2">К какому врачу — и к какому не нужно</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #E3EFEF; border-radius: 14px; padding: 20px"><p style="margin: 0 0 6px; font-weight: 700">Сдать анализы</p><p style="margin: 0; font-size: 15px; color: #26323D">Направление не нужно: ИНВИТРО, Олимп и другие сети принимают без него. Возьмите список из шага 1.</p></div>
+<div style="background: #E3EFEF; border-radius: 14px; padding: 20px"><p style="margin: 0 0 6px; font-weight: 700">Назначить и вести препарат</p><p style="margin: 0; font-size: 15px; color: #26323D">Терапевт (врач общей практики) или эндокринолог. При диабете, болезнях почек или если вы на инсулине — лучше эндокринолог.</p></div>
+<div style="background: #F8EBD9; border-radius: 14px; padding: 20px"><p style="margin: 0 0 6px; font-weight: 700">Только при жалобах</p><p style="margin: 0; font-size: 15px; color: #26323D">Андролог — при проблемах с либидо, эрекцией, планировании детей. Гастроэнтеролог — при боли справа под рёбрами, желтизне, проблемах после удаления желчного пузыря.</p></div>
+<div style="background: #FBF0E6; border-radius: 14px; padding: 20px"><p style="margin: 0 0 6px; font-weight: 700">Обычно не нужно</p><p style="margin: 0; font-size: 15px; color: #26323D">Платный «чек-ап на всё» перед стартом препарата, повторная сдача всего набора каждый месяц, консультации «по гормонам» без жалоб.</p></div>
+</div>
+</section>
+
+<section id="level1" style="max-width: 1160px; margin: 0 auto; padding: 40px 32px 56px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #0E5A63">Подробнее про главный анализ</p>
+<h2 style="margin: 0 0 16px; font-family: 'PT Serif', Georgia, serif; font-size: 36px; line-height: 1.2">Гликированный гемоглобин: сахар за 3 месяца</h2>
+<div style="margin: 0 0 28px; background: #18212B; color: #F6F4EE; border-radius: 16px; padding: 28px 32px; max-width: 860px; box-sizing: border-box">
+<p style="margin: 0 0 12px; font-family: 'PT Serif', Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1.25; color: #FFFFFF">Высокий сахар не болит</p>
+<p style="margin: 0 0 12px; font-size: 17px; color: #D9DEE3">Его не видно, и с ним можно жить годами, даже зная цифру. Преддиабет на глаз не определить: в США, по оценке CDC, около 8 из 10 людей с преддиабетом о нём не знают.</p>
+<p style="margin: 0 0 12px; font-size: 17px; color: #D9DEE3">Задумываться начинают, когда что-то видно: ранка заживает неделями, часто возвращаются инфекции, редеют волосы. Это не обязательно сахар, но повод его проверить.</p>
+<p style="margin: 0 0 14px; font-size: 17px; color: #FFFFFF"><strong>Диабет — это не болезнь сахара, а состояние, при котором обмен веществ годами работает с перегрузкой.</strong> Поэтому начинать стоит с одного анализа, который показывает не минуту, а три месяца.</p>
+<p style="margin: 0; font-size: 13px; color: #A9B3BD">Источники: <a href="https://www.cdc.gov/diabetes/basics/quick-facts.html" style="color: #E39A63">CDC</a> · <a href="https://www.heart.org/en/health-topics/diabetes/symptoms-diagnosis--monitoring-of-diabetes" style="color: #E39A63">American Heart Association</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6831789" style="color: #E39A63">диабет и выпадение волос, 2019</a></p>
+</div>
+<p style="margin: 0 0 32px; color: #3B4652; max-width: 760px">Глюкометр показывает сахар в одну минуту. HbA1c показывает среднее за последние три месяца. Глюкоза из крови прилипает к гемоглобину в эритроцитах и остаётся на нём, пока клетка жива, — около 120 дней. Чем выше сахар, тем больше «засахаренного» гемоглобина.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #DDD7C9; border-radius: 16px; padding: 28px; box-sizing: border-box">
+<label for="glucose" style="display: block; font-weight: 600; margin-bottom: 4px">Средний сахар за 3 месяца</label>
+<p style="margin: 0 0 8px; font-family: 'PT Serif', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1.2">{{ glucoseStr }} <span style="font-family: Inter, sans-serif; font-size: 17px; font-weight: 500; color: #6B6455">ммоль/л</span></p>
+<input id="glucose" type="range" min="4" max="15" step="0.5" value="{{ glucose }}" onChange="{{ onGlucose }}">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #6B6455; margin-bottom: 20px"><span>4</span><span>15</span></div>
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 600; color: #3B4652">Или выберите пример:</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ presets }}" as="pr" hint-placeholder-count="3">
+<button type="button" class="chip" onClick="{{ pr.pick }}" style="font: inherit; font-size: 14px; cursor: pointer; padding: 8px 14px; min-height: 44px; border-radius: 10px; border: 1px solid #BDB5A3; background: #F6F4EE; color: #18212B">{{ pr.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #DDD7C9; border-radius: 16px; padding: 28px; box-sizing: border-box">
+<p style="margin: 0 0 4px; font-weight: 600">Ваш HbA1c был бы около</p>
+<p style="margin: 0 0 12px; font-family: 'PT Serif', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1.2">{{ a1cStr }}% <span style="font-family: Inter, sans-serif; font-size: 17px; font-weight: 500; color: #6B6455">= {{ ifcc }} ммоль/моль</span></p>
+<p style="margin: 0 0 18px; display: inline-block; font-size: 15px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: {{ catBg }}; color: {{ catFg }}">{{ catLabel }}</p>
+<p style="margin: 0 0 10px; font-size: 14px; color: #3B4652">Из 100 молекул гемоглобина глюкозу несут примерно <strong>{{ a1cRound }}</strong>:</p>
+<div role="img" aria-label="Сетка из 100 молекул гемоглобина, отмечены несущие глюкозу" style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; max-width: 420px; margin-bottom: 18px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="100">
+<div style="aspect-ratio: 1 / 1; border-radius: 3px; background: {{ c.bg }}"></div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; color: #3B4652">{{ catText }}</p>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 32px">
+<div style="background: #E3EFEF; border-radius: 14px; padding: 22px">
+<h3 style="margin: 0 0 8px; font-size: 18px">Зачем это на GLP‑1</h3>
+<p style="margin: 0; font-size: 15px; color: #26323D">Это точка старта. Через три месяца лечения повторный HbA1c покажет, как изменился сахар. Раньше повторять обычно рано: анализ покажет только часть изменений.</p>
+</div>
+<div style="background: #F8EBD9; border-radius: 14px; padding: 22px">
+<h3 style="margin: 0 0 8px; font-size: 18px">Когда он обманывает</h3>
+<p style="margin: 0; font-size: 15px; color: #26323D">Кровопотеря, некоторые анемии, переливание крови и особые формы гемоглобина меняют срок жизни эритроцитов — и результат. Тогда ориентируются на глюкозу крови.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDD7C9; border-radius: 14px; padding: 22px">
+<h3 style="margin: 0 0 8px; font-size: 18px">Пороги</h3>
+<p style="margin: 0; font-size: 15px; color: #26323D">Ниже 5,7% — обычный уровень. 5,7–6,4% — преддиабет. 6,5% и выше — диабет, но диагноз обычно подтверждают вторым анализом.</p>
+</div>
+</div>
+<p style="margin: 20px 0 0; font-size: 13px; color: #6B6455">Пересчёт по формуле исследования ADAG: средняя глюкоза, ммоль/л = 1,59 × HbA1c − 2,59. Это оценка: у конкретного человека связь может отличаться. Источники: <a href="https://pubmed.ncbi.nlm.nih.gov/18540046/">ADAG, 2008</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183">ADA, диагностика, 2026</a> · <a href="https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test">NIDDK</a>.</p>
+</section>
+
+<section id="level4" style="background: #18212B; color: #F6F4EE">
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 32px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #E39A63">Проверьте себя</p>
+<h2 style="margin: 0 0 16px; font-family: 'PT Serif', Georgia, serif; font-size: 36px; line-height: 1.2; color: #F6F4EE">Правда или миф</h2>
+<p style="margin: 0 0 28px; color: #D9DEE3; max-width: 760px">Шесть утверждений, которые часто слышат перед стартом. Счёт: <strong style="color: #FFFFFF">{{ score }} из 6</strong>.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
+<sc-for list="{{ quiz }}" as="q" hint-placeholder-count="6">
+<div style="background: #222D38; border: 1px solid #3A4652; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 17px; font-weight: 600; color: #FFFFFF">{{ q.text }}</p>
+<div style="display: flex; gap: 10px">
+<button type="button" onClick="{{ q.pickTrue }}" aria-pressed="{{ q.trueSel }}" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid #56616D; background: {{ q.trueBg }}; color: {{ q.trueFg }}">Правда</button>
+<button type="button" onClick="{{ q.pickMyth }}" aria-pressed="{{ q.mythSel }}" style="font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid #56616D; background: {{ q.mythBg }}; color: {{ q.mythFg }}">Миф</button>
+</div>
+<sc-if value="{{ q.answered }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; color: #D9DEE3"><strong style="color: {{ q.verdictColor }}">{{ q.verdict }}</strong> {{ q.expl }}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 28px 0 0; font-family: 'PT Serif', Georgia, serif; font-size: 24px; color: #E39A63">{{ resultText }}</p>
+</sc-if>
+</div>
+</section>
+
+<section id="gallbladder" style="background: #FFFFFF; border-top: 1px solid #DDD7C9; border-bottom: 1px solid #DDD7C9">
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 32px">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #C46A2B">Отдельный случай</p>
+<h2 style="margin: 0 0 12px; font-family: 'PT Serif', Georgia, serif; font-size: 32px; line-height: 1.2">Если у вас удалён желчный пузырь</h2>
+<p style="margin: 0 0 28px; color: #3B4652; max-width: 760px">Без пузыря проблемы с желчью не заканчиваются. На GLP‑1 это важно знать заранее.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<div style="background: #F6F4EE; border-radius: 14px; padding: 22px">
+<h3 style="margin: 0 0 8px; font-size: 18px">Почему его удаляют</h3>
+<p style="margin: 0; font-size: 15px; color: #26323D">Камни чаще бывают у женщин, с возрастом, при лишнем весе и быстром похудении. С качелями веса и долгими перерывами в еде их тоже связывают: пока человек не ест, пузырь не сокращается, и желчь застаивается. У женщин, чей вес скакал на 9 кг и больше, пузырь удаляли в 1,7 раза чаще. Это связь, а не доказанная причина.</p>
+</div>
+<div style="background: #F6F4EE; border-radius: 14px; padding: 22px">
+<h3 style="margin: 0 0 8px; font-size: 18px">Что меняется на GLP‑1</h3>
+<p style="margin: 0; font-size: 15px; color: #26323D">Воспаления пузыря уже не будет, но камни могут появиться в протоках — это опаснее: желтуха, панкреатит. В целом эти препараты повышают риск проблем с желчным пузырём и протоками, сильнее всего при лечении ожирения. Насколько это касается людей без пузыря, изучено мало. Жирное переносится хуже, а понос бывает после операции и без препарата — следите за водой.</p>
+</div>
+<div style="background: #E3EFEF; border-radius: 14px; padding: 22px">
+<h3 style="margin: 0 0 8px; font-size: 18px">Главное правило</h3>
+<p style="margin: 0; font-size: 15px; color: #26323D">Ешьте понемногу, но регулярно. Препарат убирает голод, и легко не есть до вечера — это те же качели, с которых всё началось. Скажите врачу об операции, даже если она была давно.</p>
+</div>
+</div>
+<p style="margin: 24px 0 0; font-size: 15px; background: #F7E1DC; color: #3A1810; border-radius: 12px; padding: 14px 18px"><strong>Сразу к врачу,</strong> даже без пузыря: боль справа под рёбрами, жёлтые глаза или кожа, тёмная моча, светлый стул.</p>
+<p style="margin: 14px 0 0; font-size: 13px; color: #6B6455">Источники: <a href="https://pubmed.ncbi.nlm.nih.gov/10075614/">качели веса и удаление пузыря, 1999</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11684388">время первого приёма пищи и камни, 2024</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35344001/">GLP‑1 и болезни желчных путей, метаанализ 76 исследований, 2022</a></p>
+</div>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 56px 32px 24px">
+<h2 style="margin: 0 0 24px; font-family: 'PT Serif', Georgia, serif; font-size: 32px; line-height: 1.2">Когда анализы подождут, а врач — нет</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #DDD7C9; border-radius: 16px; padding: 26px; box-sizing: border-box">
+<h3 style="margin: 0 0 12px; font-size: 19px">Сначала поговорите с врачом, если у вас</h3>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<li>медуллярный рак щитовидной железы у вас или у родных, синдром MEN2 — в инструкциях это противопоказание;</li>
+<li>панкреатит в прошлом;</li>
+<li>беременность, её планирование или кормление грудью;</li>
+<li>инсулин или сульфонилмочевина — риск низкого сахара;</li>
+<li>тяжёлые проблемы с опорожнением желудка;</li>
+<li>диабет с поражением сетчатки глаза;</li>
+<li>удалённый желчный пузырь или камни в протоках в прошлом.</li>
+</ul>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #F7E1DC; border-radius: 16px; padding: 26px; box-sizing: border-box">
+<h3 style="margin: 0 0 12px; font-size: 19px; color: #5A1F14">Звоните 103 или 112, если на препарате</h3>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #3A1810">
+<li>сильная боль в животе не проходит, иногда отдаёт в спину;</li>
+<li>боль справа под рёбрами с температурой или желтизной кожи;</li>
+<li>рвота или понос, при которых не получается пить, обморок;</li>
+<li>отёк лица или горла, трудно дышать;</li>
+<li>внезапно ухудшилось зрение на один глаз.</li>
+</ul>
+</div>
+</div>
+<p style="margin: 20px 0 0; font-size: 15px; color: #3B4652; max-width: 860px"><strong>И ещё одно.</strong> Сертификат анализа, процент чистоты и надпись «для исследований» не доказывают, что раствор стерилен и безопасен для инъекции. FDA сообщает о подделках, в которых было не то вещество или не та доза (<a href="https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss">FDA</a>).</p>
+</section>
+
+<section style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 24px">
+<h2 style="margin: 0 0 16px; font-family: 'PT Serif', Georgia, serif; font-size: 26px">Источники</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #3B4652; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); column-gap: 32px; row-gap: 6px">
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/18540046/">ADAG: HbA1c и средняя глюкоза, 2008</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183">ADA: диагностика диабета, 2026</a></li>
+<li><a href="https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test">NIDDK: тест HbA1c</a></li>
+<li><a href="https://www.nice.org.uk/guidance/ng246/resources/a-practical-guide-to-using-medicines-to-manage-overweight-and-obesity-pdf-19828318651333">NICE: препараты для снижения веса, 2025</a></li>
+<li><a href="https://diabetesjournals.org/care/article/46/10/e151/153425/">ADA/AACC: лабораторные тесты при диабете, 2023</a></li>
+<li><a href="https://diabetesjournals.org/care/article/49/Supplement_1/S246/163914/11-Chronic-Kidney-Disease-and-Risk-Management">ADA: почки, 2026</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10735173/">AASLD: жировая болезнь печени, 2023</a></li>
+<li><a href="https://professional.heart.org/en/science-news/2026-guideline-on-the-management-of-dyslipidemia">ACC/AHA: липиды, 2026</a></li>
+<li><a href="https://www.gov.uk/drug-safety-update/metformin-and-reduced-vitamin-b12-levels-new-advice-for-monitoring-patients-at-risk">MHRA: метформин и B12</a></li>
+<li><a href="https://diabetesjournals.org/care/article/40/7/839/30061/Impact-of-Liraglutide-on-Amylase-Lipase-and-Acute">SCALE: липаза, амилаза и панкреатит, 2017</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/35344001/">GLP‑1 и болезни желчных путей, 2022</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/29562364/">Endocrine Society: тестостерон у мужчин, 2018</a></li>
+<li><a href="https://kdlolymp.kz/en/pricelist/almaty">Цены: КДЛ Олимп, Алматы, на 11.12.2026</a></li>
+<li><a href="https://invitro.kz/analizes/for-doctors/">Цены: ИНВИТРО Казахстан, Алматы, на 11.12.2026</a></li>
+<li><a href="https://doi.org/10.1530/EJE-19-0893">Европейское общество эндокринологии: гормоны при ожирении, 2020</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10075614/">Качели веса и удаление желчного пузыря, 1999</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11684388">Время первого приёма пищи и камни, 2024</a></li>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b">Инструкция Wegovy, FDA</a></li>
+<li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b">Инструкция Zepbound, FDA</a></li>
+</ul>
+</section>
+
+<footer style="max-width: 1160px; margin: 0 auto; padding: 32px 32px 56px; font-size: 14px; line-height: 1.6; color: #5C5648">
+<p style="margin: 0 0 8px"><strong style="color: #18212B">MedFact Guidance</strong> — образовательный проект о медицинских исследованиях. Источники проверены 11 декабря 2026 года.</p>
+<p style="margin: 0; max-width: 760px">Материал объясняет, как устроены анализы, и не заменяет врача: не ставит диагноз и не назначает лечение. Нормы зависят от лаборатории — сверяйтесь с бланком.</p>
+</footer>
+
+</div>
+</script>
+<script src="morphdom.js"></script>
+<script src="dc.js"></script>
+<script>
+{
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { g: 6.0, f: {}, open: null, ans: {}, l1: false, l2: false, l3: false };
+  }
+
+  renderVals() {
+    const FULL = true;
+    const s = this.state;
+    const f = s.f || {};
+    const fmt = (n) => n.toFixed(1).replace('.', ',');
+    const g = s.g;
+    const a1c = (g + 2.59) / 1.59;
+    const a1cR = Math.round(a1c * 10) / 10;
+    const ifcc = Math.round((a1cR - 2.15) * 10.929);
+    let catLabel, catBg, catFg, catText;
+    if (a1cR < 5.7) {
+      catLabel = 'Обычный уровень'; catBg = '#E3F1EA'; catFg = '#1F5A40';
+      catText = 'Ниже 5,7% — так у большинства людей без диабета.';
+    } else if (a1cR < 6.5) {
+      catLabel = 'Преддиабет'; catBg = '#F8EBD9'; catFg = '#7A4510';
+      catText = 'Сахар выше обычного, но ещё не диабет. Это повод обсудить с врачом, как часто проверять HbA1c на лечении.';
+    } else {
+      catLabel = 'Уровень диабета'; catBg = '#F7E1DC'; catFg = '#7A2A1C';
+      catText = 'Один такой результат обычно ещё не диагноз: его подтверждают вторым анализом. Если диабет подтвердится, лечение GLP‑1 ведут вместе с врачом.';
+    }
+    const age = parseFloat(s.age), ht = parseFloat(s.ht), wt = parseFloat(s.wt);
+    const asian = !!s.asian;
+    const bmi = ht > 0 && wt > 0 ? wt / Math.pow(ht / 100, 2) : 0;
+    const bmiCut = asian ? 23 : 25;
+    let bmiLine = 'Введите возраст, рост и вес', needText = '';
+    if (age > 0 || bmi > 0) {
+      bmiLine = bmi ? 'Индекс массы тела: ' + bmi.toFixed(1).replace('.', ',') : 'Индекс массы тела: введите рост и вес';
+      const byAge = age >= 35, byBmi = bmi >= bmiCut;
+      if (byAge && byBmi) needText = 'Да. После 35 лет проверять сахар рекомендуют всем, а при вашем весе — тем более. Если результат в норме, повторяйте хотя бы раз в 3 года.';
+      else if (byAge) needText = 'Да. После 35 лет проверять сахар рекомендуют всем, независимо от веса. Если результат в норме, повторяйте хотя бы раз в 3 года.';
+      else if (byBmi) needText = 'Скорее да. При индексе массы тела от ' + bmiCut + ' проверку советуют в любом возрасте, если есть хотя бы один фактор риска: диабет у родителей, братьев или сестёр, высокое давление, мало движения, синдром поликистозных яичников.';
+      else if (age > 0 && bmi > 0) needText = 'По возрасту и весу обязательных показаний нет. Если всё же решите принимать препарат — точку отсчёта лучше иметь.';
+    }
+    const filled = Math.round(a1cR);
+    const cells = [];
+    for (let i = 0; i < 100; i++) cells.push({ bg: i < filled ? '#C46A2B' : '#E9E5DA' });
+
+    const setG = (v) => this.setState({ g: v, l1: true });
+    const presets = [
+      { label: 'Обычный: 5,0', v: 5.0 },
+      { label: 'Преддиабет: 7,0', v: 7.0 },
+      { label: 'Диабет: 9,5', v: 9.5 }
+    ].map((p) => ({ label: p.label, pick: () => setG(p.v) }));
+
+    const tdefs = [
+      ['diabetes', 'У меня диабет 2-го типа или преддиабет'],
+      ['insulin', 'Принимаю инсулин или гликлазид, глимепирид (сульфонилмочевина)'],
+      ['bp', 'У меня высокое давление'],
+      ['metformin', 'Давно принимаю метформин'],
+      ['kidney', 'Болезни почек или мочегонные таблетки'],
+      ['vomit', 'Уже на препарате, и часто тошнит или рвёт'],
+      ['gall', 'Удалён желчный пузырь'],
+      ['fresh', 'Есть анализы крови за последние полгода'],
+      ['lpa', 'Липопротеин(а) никогда не сдавал(а)'],
+      ['lean', 'Вес в норме, хочу просто похудеть или подсушиться'],
+      ['aas', 'Принимаю тестостерон или анаболические стероиды']
+    ];
+    const toggles = tdefs.map(([id, label]) => {
+      const on = !!f[id];
+      return {
+        label,
+        pressed: on ? 'true' : 'false',
+        mark: on ? 'Да' : 'Нет',
+        bg: on ? '#E3EFEF' : '#FFFFFF',
+        fg: '#18212B',
+        border: on ? '#0E5A63' : '#BDB5A3',
+        markBg: on ? '#0E5A63' : '#EFEBE1',
+        markFg: on ? '#FFFFFF' : '#5C5648',
+        pick: () => this.setState({ f: { ...f, [id]: !on }, l2: true })
+      };
+    });
+
+    const TAG = {
+      base: { tag: 'точка старта', tagBg: '#E3EFEF', tagFg: '#0E5A63' },
+      have: { tag: 'уже есть', tagBg: '#EFEBE1', tagFg: '#5C5648' },
+      cond: { tag: 'по вашему ответу', tagBg: '#F8EBD9', tagFg: '#7A4510' }
+    };
+    const baseTag = f.fresh ? TAG.have : TAG.base;
+    const pre = f.fresh ? 'Возьмите свежий результат. ' : '';
+    const panel = [
+      { name: 'Гликированный гемоглобин (HbA1c)', why: pre + (f.diabetes ? 'При диабете это главный показатель. На препарате сахар может снизиться быстро, и врачу важно видеть исходную точку.' : 'Средний сахар за 3 месяца. Повторите через 3 месяца лечения — увидите, что изменилось.'), ...baseTag },
+      { name: 'Липидный профиль: общий холестерин, ЛПВП, ЛПНП, триглицериды', why: pre + 'Жиры крови. Их полезно сравнить до и после снижения веса.', ...baseTag },
+      { name: 'Креатинин с расчётом СКФ', why: pre + 'Как фильтруют почки. Если на старте будет рвота или понос, важно знать исходный уровень.', ...baseTag },
+      { name: 'АЛТ, АСТ', why: pre + 'Ферменты печени. При лишнем весе часто бывает жировая болезнь печени.', ...baseTag },
+      { name: 'ТТГ (щитовидная железа)', why: pre + 'Европейские эндокринологи советуют проверять её всем людям с ожирением: сниженная функция встречается часто и мешает худеть.', ...baseTag }
+    ];
+    if (f.fresh && (f.kidney || f.vomit)) panel.push({ name: 'Креатинин и СКФ — пересдать', why: 'При болезнях почек, мочегонных или частой рвоте полугодовой результат мог устареть.', ...TAG.cond });
+    if (f.kidney || f.vomit) panel.push({ name: 'Калий, натрий', why: 'Потеря жидкости и мочегонные сдвигают соли крови.', ...TAG.cond });
+    if (f.diabetes || f.bp) panel.push({ name: 'Альбумин/креатинин в моче (UACR)', why: 'Самый ранний признак повреждения почек при диабете и давлении. Общий анализ мочи его не заменяет.', ...TAG.cond });
+    if (f.insulin) panel.push({ name: 'Глюкометр дома: план замеров', why: 'Это не анализ в лаборатории, а договорённость с врачом: когда мерить сахар в первые недели.', ...TAG.cond });
+    if (f.metformin) panel.push({ name: 'Витамин B12', why: 'Метформин со временем может снижать B12. Особенно важно при онемении или анемии.', ...TAG.cond });
+    if (f.gall) panel.push({ name: 'ЩФ, ГГТ, билирубин — обсудить с врачом', why: 'После удаления пузыря камни могут появиться в протоках. Эти показатели говорят об оттоке желчи. Особенно важны, если бывают боль справа, желтизна или были проблемы с протоками.', ...TAG.cond });
+    if (f.aas) panel.push({ name: 'Общий анализ крови (гемоглобин, гематокрит)', why: 'Тестостерон и анаболики повышают гематокрит — кровь густеет. Плюс липиды: на анаболиках обычно падает «хороший» холестерин, а таблетированные формы могут нагружать печень (АЛТ, АСТ уже в списке).', ...TAG.cond });
+    if (f.lpa) panel.push({ name: 'Липопротеин(а)', why: 'Наследственный фактор риска для сердца. Достаточно сдать один раз в жизни.', ...TAG.cond });
+    const fmtT = (x) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    // [начало названия, ИНВИТРО ₸, Олимп ₸ (0 = нет проверенной цены)] — Алматы, сверка 11.12.2026
+    const PR = [['Гликированный', 4150, 4200], ['Липидный', 4990, 5680], ['Креатинин с ', 1750, 0], ['АЛТ, АСТ', 3500, 0], ['ТТГ', 3250, 0], ['Креатинин и СКФ', 1750, 0], ['Липопротеин(а)', 4310, 5200]];
+    panel.forEach((p) => {
+      const m = PR.find(([k]) => p.name.startsWith(k));
+      p.price = m ? m[1] : 0;
+      p.priceStr = p.name.startsWith('Глюкометр') ? 'не лабораторный анализ' : (m ? 'ИНВИТРО ≈ ' + fmtT(m[1]) + ' ₸' + (m[2] ? ' · Олимп ≈ ' + fmtT(m[2]) + ' ₸' : '') : 'цену уточните в лаборатории');
+    });
+    const known = panel.reduce((a, p) => a + p.price, 0);
+    const unknownN = panel.filter((p) => !p.price && !p.name.startsWith('Глюкометр')).length;
+    const costLine = 'Ориентир по ценам ИНВИТРО (Алматы): ≈ ' + fmtT(known + 1450) + ' ₸ вместе со взятием крови (1 450 ₸)' + (unknownN ? ', без учёта позиций без цены: ' + unknownN : '') + '. В других сетях бывает дешевле — сравните.';
+    const n = panel.length;
+    const word = n % 10 === 1 && n % 100 !== 11 ? 'пункт' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'пункта' : 'пунктов');
+    const panelCount = n + ' ' + word;
+    const panelText = panel.map((p, i) => (i + 1) + '. ' + p.name).join('\n');
+
+    const C = [
+      { id: 'a1c', kind: 'need', title: 'HbA1c', short: 'Средний сахар за 3 месяца',
+        what: 'Долю гемоглобина, к которому прилипла глюкоза. Отражает средний сахар примерно за 3 месяца.',
+        why: 'Точка старта и главный способ увидеть эффект на сахар. Повторяют обычно через 3 месяца.',
+        prep: 'В любое время, натощак не обязательно.' },
+      { id: 'glu', kind: 'need', title: 'Глюкоза натощак', short: 'Снимок одного утра',
+        what: 'Сахар в крови в момент забора. Натощак — значит не меньше 8 часов без еды.',
+        why: 'Дополняет HbA1c и заменяет его, когда HbA1c ненадёжен — при анемии или кровопотере.',
+        prep: 'Утром, натощак. Пить воду можно.' },
+      { id: 'lip', kind: 'need', title: 'Липидный профиль', short: 'Холестерин и триглицериды',
+        what: 'Четыре показателя: общий холестерин, ЛПВП, ЛПНП и триглицериды. Общий нужен, чтобы посчитать «не‑ЛПВП».',
+        why: 'Риск для сердца и сосудов. Полезно сравнить до и после снижения веса.',
+        prep: 'Многие лаборатории принимают не натощак — уточните заранее.' },
+      { id: 'cr', kind: 'need', title: 'Креатинин и СКФ', short: 'Как работают почки',
+        what: 'Креатинин — продукт работы мышц. По нему считают СКФ: сколько крови почки фильтруют за минуту.',
+        why: 'При тошноте, рвоте и поносе на старте почки страдают от потери воды. Нужно знать исходный уровень.',
+        prep: 'Накануне без тяжёлой тренировки: она временно поднимает креатинин.' },
+      { id: 'liv', kind: 'need', title: 'АЛТ и АСТ', short: 'Ферменты печени',
+        what: 'Ферменты, которые выходят в кровь при повреждении клеток печени. АСТ есть и в мышцах.',
+        why: 'При лишнем весе часто бывает жировая болезнь печени. Нормальные ферменты её не исключают — для оценки фиброза врач может добавить тромбоциты.',
+        prep: 'Без тяжёлой тренировки накануне, иначе АСТ может вырасти из-за мышц.' },
+      { id: 'tsh', kind: 'need', title: 'ТТГ', short: 'Щитовидная железа',
+        what: 'Гормон гипофиза, который «подгоняет» щитовидную железу. Когда она работает слабо, ТТГ растёт.',
+        why: 'Европейское общество эндокринологии советует проверять его всем людям с ожирением. Это единственный гормон, который оно рекомендует смотреть без жалоб. Остальные гормональные анализы — только при признаках болезни.',
+        prep: 'В любое время. Если принимаете биотин или гормоны щитовидной железы — скажите в лаборатории.' },
+      { id: 'uacr', kind: 'cond', title: 'UACR', short: 'Белок в моче',
+        what: 'Отношение альбумина к креатинину в моче. Ловит повреждение почек раньше, чем креатинин крови.',
+        why: 'Нужен при диабете и высоком давлении. Общий анализ мочи его не заменяет.',
+        prep: 'Разовая порция мочи, порядок уточните в лаборатории.' },
+      { id: 'el', kind: 'cond', title: 'Калий и натрий', short: 'Соли крови',
+        what: 'Главные соли крови: от них зависят работа сердца, мышц и нервов.',
+        why: 'Нужны при болезнях почек, мочегонных и частой рвоте. Всем подряд не обязательны.',
+        prep: 'Обычный забор крови из вены.' },
+      { id: 'b12', kind: 'cond', title: 'Витамин B12', short: 'Если давно на метформине',
+        what: 'Витамин, нужный для крови и нервов.',
+        why: 'Метформин со временем может снижать B12. Проверяют при длительном приёме, онемении, анемии.',
+        prep: 'Перед анализом обычно не пьют витамины с B12 — уточните в лаборатории.' },
+      { id: 'lpa', kind: 'cond', title: 'Липопротеин(а)', short: 'Один раз в жизни',
+        what: 'Особая частица холестерина. Её уровень в основном задан генами.',
+        why: 'Это не про GLP‑1, а про общий риск для сердца. Рекомендации 2026 года советуют сдать хотя бы раз.',
+        prep: 'Обычный забор крови. Повторять не нужно.' },
+      { id: 'bil', kind: 'cond', title: 'ЩФ, ГГТ, билирубин', short: 'Отток желчи',
+        what: 'Показатели оттока желчи. Растут, когда желчь застаивается или проток перекрыт камнем.',
+        why: 'Не всем. Обсудите с врачом, если удалён желчный пузырь и были проблемы с протоками, бывает боль справа, желтизна или зуд. АЛТ и АСТ отток желчи не оценивают.',
+        prep: 'Обычно натощак, вместе с АЛТ и АСТ — уточните в лаборатории.' },
+      { id: 'male', kind: 'extra', title: 'Мужской гормональный профиль', short: '«Сдайте весь мужской профиль»',
+        what: 'Тестостерон общий и свободный, ГСПГ, ЛГ, ФСГ, пролактин, эстрадиол — гормоны половой системы и гипофиза.',
+        why: 'Для решения о GLP‑1 не нужен. Эндокринологи не советуют проверять тестостерон у мужчин без жалоб. При лишнем весе он часто снижен из-за самого веса и растёт при похудении. Если есть жалобы — либидо, эрекция, утренние эрекции, планирование детей, — это отдельный разговор с андрологом или эндокринологом. Шесть показателей без эстрадиола в ИНВИТРО (Алматы) стоят около 25 800 ₸ — больше, чем вся базовая панель. Готовый профиль «Мужское здоровье» в КДЛ Олимп — 48 400 ₸.',
+        prep: 'Если врач назначил: тестостерон сдают утром, натощак, и для диагноза повторяют.' },
+      { id: 'ins', kind: 'extra', title: 'Инсулин и HOMA‑IR', short: 'Часто в чек‑апах',
+        what: 'Уровень инсулина и индекс, рассчитанный из него и глюкозы.',
+        why: 'Как обычный анализ при диабете и его риске не рекомендован: единого порога нет, решение о GLP‑1 он обычно не меняет.',
+        prep: 'Если хотите сдать для себя — натощак. Просто знайте ограничения.' },
+      { id: 'lps', kind: 'extra', title: 'Липаза и амилаза', short: '«Проверить поджелудочную»',
+        what: 'Ферменты поджелудочной железы.',
+        why: 'Без жалоб не нужны: в исследовании SCALE их повышение плохо предсказывало панкреатит. При сильной боли в животе нужен врач, а не плановый анализ.',
+        prep: 'Только по назначению при симптомах.' },
+      { id: 'ct', kind: 'extra', title: 'Кальцитонин, УЗИ щитовидки', short: '«Из-за предупреждения в инструкции»',
+        what: 'Маркер особых клеток щитовидной железы и её ультразвук.',
+        why: 'Польза рутинной проверки только из-за препарата не доказана. Узел или жалобы проверяют отдельно.',
+        prep: 'По назначению врача.' }
+    ];
+    const KIND = {
+      need: { kindLabel: 'обычно нужен', kindFg: '#0E5A63', bg: '#FFFFFF' },
+      cond: { kindLabel: 'по показаниям', kindFg: '#7A4510', bg: '#FFFFFF' },
+      extra: { kindLabel: 'часто лишний', kindFg: '#9A3F12', bg: '#FBF0E6' }
+    };
+    let openCard = { what: '', why: '', prep: '' };
+    const cards = C.map((c) => {
+      const isOpen = s.open === c.id;
+      if (isOpen) openCard = c;
+      return {
+        ...c, ...KIND[c.kind],
+        expanded: isOpen ? 'true' : 'false',
+        border: isOpen ? '#0E5A63' : '#DDD7C9',
+        pick: () => this.setState({ open: isOpen ? null : c.id, l3: true })
+      };
+    });
+    const hasOpen = !!s.open;
+
+    const Q = [
+      { id: 'q1', text: 'Перед стартом GLP‑1 всем обязательно сдавать липазу и амилазу.', a: 'myth',
+        expl: 'Без жалоб их не рекомендуют: повышение плохо предсказывает панкреатит. При сильной боли в животе нужен врач.' },
+      { id: 'q2', text: 'HbA1c можно сдавать не натощак.', a: 'true',
+        expl: 'Он отражает средний сахар за 3 месяца, утренний завтрак его не изменит. Натощак сдают глюкозу.' },
+      { id: 'q3', text: 'Если на препарате сахар стал нормальным, значит, диабета и не было.', a: 'myth',
+        expl: 'Препарат снижает сахар. Нормальный результат на лечении говорит, что лечение работает.' },
+      { id: 'q4', text: 'Тяжёлая тренировка накануне может поднять АСТ.', a: 'true',
+        expl: 'АСТ есть и в мышцах. Перед анализом лучше обойтись без тяжёлой нагрузки.' },
+      { id: 'q5', text: 'Эритроцит живёт около недели, поэтому HbA1c меняется быстро.', a: 'myth',
+        expl: 'Около 120 дней. Поэтому HbA1c — это примерно 3 месяца, и повторять его раньше обычно рано.' },
+      { id: 'q6', text: 'После кровопотери или при некоторых анемиях HbA1c может обманывать.', a: 'true',
+        expl: 'Анализ зависит от срока жизни эритроцитов. В таких случаях ориентируются на глюкозу.' }
+    ];
+    const ans = s.ans || {};
+    let score = 0, answeredCount = 0;
+    const quiz = Q.map((q) => {
+      const chosen = ans[q.id];
+      const answered = chosen != null;
+      const ok = chosen === q.a;
+      if (answered) answeredCount++;
+      if (ok) score++;
+      const sel = (v) => chosen === v;
+      const choose = (v) => () => this.setState({ ans: { ...ans, [q.id]: v } });
+      return {
+        text: q.text, expl: q.expl, answered,
+        verdict: ok ? 'Верно.' : 'Не совсем.',
+        verdictColor: ok ? '#8FD3B0' : '#F2A58A',
+        trueSel: sel('true') ? 'true' : 'false',
+        mythSel: sel('myth') ? 'true' : 'false',
+        trueBg: sel('true') ? '#E39A63' : 'transparent',
+        trueFg: sel('true') ? '#18212B' : '#F6F4EE',
+        mythBg: sel('myth') ? '#E39A63' : 'transparent',
+        mythFg: sel('myth') ? '#18212B' : '#F6F4EE',
+        pickTrue: choose('true'), pickMyth: choose('myth')
+      };
+    });
+    const allDone = answeredCount === Q.length;
+    const resultText = score >= 5 ? 'Отлично: вы разбираетесь в анализах лучше многих.' : (score >= 3 ? 'Неплохо. Загляните ещё раз в карточки уровня 3.' : 'Ничего страшного: для этого гайд и нужен. Откройте карточки уровня 3.');
+
+    const lv = [
+      ['#level1', '1 · Сахар', s.l1], ['#level2', '2 · Панель', s.l2],
+      ['#level3', '3 · Карточки', s.l3], ['#level4', '4 · Тест', allDone]
+    ];
+    const levels = lv.map(([href, label, done]) => ({
+      href: (FULL || href === '#level1') ? href : '#level2', label: done ? label + ' · готово' : label,
+      bg: done ? '#0E5A63' : '#F6F4EE', fg: done ? '#FFFFFF' : '#3B4652', border: done ? '#0E5A63' : '#DDD7C9'
+    }));
+    const doneCount = lv.filter((x) => x[2]).length;
+    const prep = [
+      'HbA1c можно сдавать в любое время, натощак не обязательно.',
+      'Липиды: многие лаборатории принимают не натощак — уточните заранее.',
+      'Накануне без тяжёлой тренировки: она может поднять креатинин и АСТ.',
+      'Если принимаете биотин или гормоны щитовидной железы — скажите в лаборатории.'
+    ];
+    const shareText = 'Мой список анализов — MedFact Guidance\n\nДЛЯ ЛАБОРАТОРИИ:\n' + panelText +
+      '\n\nЗАЧЕМ КАЖДЫЙ:\n' + panel.map((p) => '• ' + p.name + ' — ' + p.why).join('\n') +
+      '\n\nПОДГОТОВКА:\n' + prep.map((x) => '• ' + x).join('\n') +
+      '\n\nСТОИМОСТЬ:\n' + costLine +
+      '\n\nЭто ориентир, а не назначение. Нормы смотрите в бланке своей лаборатории.';
+    const waHref = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+    const tgHref = 'https://t.me/share/url?url=' + encodeURIComponent('https://t.me/medfactguidancebot') + '&text=' + encodeURIComponent(shareText);
+    const fileHref = 'data:text/plain;charset=utf-8,' + encodeURIComponent(shareText);
+    const copyList = () => { try { navigator.clipboard.writeText(shareText).then(() => this.setState({ copied: true })); } catch (e) {} };
+    const shareNative = () => { try { if (navigator.share) { navigator.share({ title: 'Мой список анализов', text: shareText }).catch(() => {}); } else { copyList(); } } catch (e) {} };
+    const copyLabel = s.copied ? 'Скопировано ✓' : 'Скопировать';
+
+    return {
+      glucose: g, glucoseStr: fmt(g),
+      onGlucose: (e) => setG(parseFloat(e.target.value)),
+      presets, a1cStr: fmt(a1cR), ifcc, a1cRound: filled,
+      catLabel, catBg, catFg, catText, cells,
+      ageVal: s.age || '', htVal: s.ht || '', wtVal: s.wt || '', bmiLine, needText,
+      onAge: (e) => this.setState({ age: e.target.value }), onHt: (e) => this.setState({ ht: e.target.value }), onWt: (e) => this.setState({ wt: e.target.value }),
+      onAsian: () => this.setState({ asian: !asian }), asianPressed: asian ? 'true' : 'false', asianLabel: asian ? 'Азиатское происхождение ✓' : 'Азиатское происхождение', asianBg: asian ? '#0E5A63' : '#FFFFFF', asianBorder: asian ? '#0E5A63' : '#BDB5A3',
+      toggles, panel, panelCount, panelText, warnInsulin: !!f.insulin, warnAthlete: !!(f.lean || f.aas),
+      cards, openCard, hasOpen, noOpen: !hasOpen,
+      quiz, score, allDone, resultText,
+      levels, doneCount, isFull: FULL, notFull: !FULL,
+      waHref, tgHref, fileHref, copyList, shareNative, copyLabel, costLine
+    };
+  }
+}
+
+DCMount(Component, 'tpl', 'app');
+}
+</script>
+</body>
+</html>
