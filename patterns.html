@@ -121,6 +121,7 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    try { const r = document.getElementById('result'); if (r && window.IntersectionObserver) { this._io = new IntersectionObserver((es) => { const v = es.some((e) => e.isIntersecting); if (v !== !!this.state.resVis) this.setState({ resVis: v }); }); this._io.observe(r); } } catch (e) {}
     try {
       const h = decodeURIComponent((window.location.hash || '').slice(1));
       const ids = ['photo', 'day', 'sweet', 'mono', 'all', 'stress', 'sleep', 'drink', 'gym', 'horm', 'testo', 'fear', 'meno', 'cycle'];
@@ -256,7 +257,7 @@ class Component extends DCLogic {
       const hit = g.ids.filter((id) => sel[id]);
       if (hit.length) recs.push({ title: g.title, text: g.text, href: g.href, label: g.label, why: hit.map((id) => short[id]).join(', ') });
     });
-    return { items, resultTitle, resultText, recs, hasRecs: recs.length > 0, hasCount: count > 0, countLabel: 'Отмечено ' + count + ' из 14 · Мой результат ↓' };
+    return { items, resultTitle, resultText, recs, hasRecs: recs.length > 0, hasCount: count > 0 && !this.state.resVis, countLabel: 'Отмечено ' + count + ' из 14 · Мой результат ↓' };
   }
 }
 
